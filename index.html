@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Christmas Giving Initiative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0d2a1f;--green2:#14392b;--burg:#6b1a2b;--burg2:#4a1020;--gold:#d4b46a;--gold2:#f0dba4;--ivory:#f7f1e3;--ink:#e9e1cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--green);color:var(--ink);font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:1.25rem;line-height:1.6}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+section,header,footer{position:relative;padding:5.5rem 1.5rem;max-width:62rem;margin:0 auto}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0;color:var(--ivory)}
+h2{font-size:clamp(2rem,5vw,3.2rem);text-align:center;margin-bottom:1rem}
+.rule{height:1px;max-width:14rem;margin:1.2rem auto 2rem;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero{text-align:center;padding-top:3rem}
+.crest{font-style:italic;color:var(--gold);letter-spacing:.08em;font-size:1.15rem}
+h1{font-size:clamp(2.4rem,8vw,5.2rem);letter-spacing:.02em;margin:1rem 0;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#a98a42);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-style:italic;font-size:clamp(1.2rem,3vw,1.7rem);max-width:40rem;margin:0 auto 1.5rem;color:var(--ivory)}
+.intro{max-width:38rem;margin:0 auto 2.2rem}
+.tree{width:min(15rem,60vw);margin:0 auto 1rem;display:block;filter:drop-shadow(0 0 28px rgba(212,180,106,.25))}
+.glow{animation:tw 3s ease-in-out infinite alternate}.glow:nth-child(2n){animation-delay:1.2s}
+@keyframes tw{from{opacity:.6}to{opacity:1}}
+.btn{display:inline-block;border:1px solid var(--gold);background:linear-gradient(180deg,var(--burg),var(--burg2));color:var(--gold2);padding:1rem 2.2rem;font:600 1.15rem "Cormorant Garamond",Georgia,serif;letter-spacing:.14em;text-decoration:none;cursor:pointer;box-shadow:0 0 0 4px var(--burg2),0 0 0 5px var(--gold)}
+.btn:hover{filter:brightness(1.15)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.panel{background:linear-gradient(180deg,var(--green2),#0f3023);border:1px solid rgba(212,180,106,.45);padding:2rem 1.5rem;position:relative}
+.panel::before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,180,106,.2);pointer-events:none}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem;margin:1.5rem 0}
+.tier{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:1rem .6rem;border:1px solid rgba(212,180,106,.4);background:rgba(0,0,0,.18);display:block}
+.tier b{display:block;font-size:2rem;color:var(--gold2);font-weight:700}
+.tier span{font-style:italic;font-size:1.05rem}
+.tier:hover{border-color:var(--gold)}
+.tier[aria-pressed=true]{background:var(--burg);border-color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold)}
+.custom input{width:100%;max-width:10rem;background:var(--ivory);color:#1a1a1a;border:1px solid var(--gold);padding:.4rem .6rem;font:700 1.5rem "Cormorant Garamond",Georgia,serif;text-align:center;margin:.3rem auto 0;display:block}
+.chosen{text-align:center;font-size:1.3rem;margin:1.2rem 0 .8rem;color:var(--ivory)}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem}
+.pay a{display:block;text-align:center;text-decoration:none;color:var(--green);background:linear-gradient(180deg,var(--gold2),var(--gold));font-weight:700;font-size:1.25rem;padding:.9rem;letter-spacing:.06em}
+.pay a:hover{filter:brightness(1.08)}
+.pay a[aria-disabled=true]{opacity:.45;pointer-events:none}
+.note{font-size:1rem;font-style:italic;text-align:center;opacity:.85;margin:1rem auto 0;max-width:36rem}
+#thanks{display:none;margin-top:1.5rem;text-align:center;border:1px solid var(--gold);background:var(--burg2);padding:1.5rem}
+#thanks.show{display:block}
+#thanks h3{color:var(--gold2);font-size:1.8rem}
+.lead{max-width:40rem;margin:0 auto}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+th,td{padding:.8rem .5rem;border-bottom:1px solid rgba(212,180,106,.25);text-align:left}
+th{color:var(--gold);font-style:italic;font-weight:600}
+td:last-child,th:last-child{text-align:right}
+.vacant{font-style:italic;opacity:.8}
+.bar{height:1.6rem;border:1px solid var(--gold);background:rgba(0,0,0,.3);padding:3px;margin:1.5rem 0 .8rem}
+.fill{height:100%;min-width:3px;background:repeating-linear-gradient(90deg,var(--burg) 0 14px,var(--gold) 14px 20px);transition:width 1s}
+.fig{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;color:var(--ivory)}
+details{border-bottom:1px solid rgba(212,180,106,.3);padding:1rem 0}
+summary{cursor:pointer;font-size:1.5rem;color:var(--ivory);font-weight:600}
+details p{margin:.6rem 0 0;font-style:italic}
+.close{text-align:center}
+.close h2{font-size:clamp(1.8rem,5vw,3rem);max-width:40rem;margin-inline:auto}
+.fine{font-size:.95rem;opacity:.8;text-align:center;max-width:44rem;margin:0 auto;padding:2rem 1.5rem 3rem;border-top:1px solid rgba(212,180,106,.3)}
+.ribbon{height:14px;background:linear-gradient(90deg,var(--burg2),var(--burg),var(--burg2));border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+@media (prefers-reduced-motion:reduce){.glow{animation:none}.fill{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="ribbon"></div>
+
+<header class="hero">
+<svg class="tree" viewBox="0 0 200 250" role="img" aria-label="A Christmas tree with gold ornaments and a star">
+<path d="M100 12l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z" fill="#f0dba4"/>
+<path d="M100 40L55 105h90z" fill="#14573d"/><path d="M100 75L38 160h124z" fill="#106a46"/><path d="M100 115L20 215h160z" fill="#0f5a3a"/>
+<rect x="91" y="215" width="18" height="22" fill="#4a1020"/>
+<path d="M62 110Q100 135 140 104M48 170Q100 205 154 164M34 212Q100 245 168 208" fill="none" stroke="#8c2438" stroke-width="5" opacity=".9"/>
+<g fill="#d4b46a"><circle class="glow" cx="100" cy="68" r="4"/><circle class="glow" cx="80" cy="102" r="5"/><circle class="glow" cx="122" cy="118" r="5"/><circle class="glow" cx="68" cy="150" r="5"/><circle class="glow" cx="104" cy="160" r="6"/><circle class="glow" cx="140" cy="154" r="5"/><circle class="glow" cx="46" cy="198" r="6"/><circle class="glow" cx="90" cy="196" r="5"/><circle class="glow" cx="130" cy="200" r="6"/><circle class="glow" cx="162" cy="204" r="5"/></g>
+<g fill="#8c2438"><circle class="glow" cx="92" cy="130" r="4"/><circle class="glow" cx="116" cy="92" r="3.5"/><circle class="glow" cx="76" cy="185" r="4"/><circle class="glow" cx="148" cy="188" r="4"/></g>
+</svg>
+<div class="crest">Est. this December, with considerable fanfare</div>
+<h1>THE SPIRIT OF GIVING LOOKS GOOD ON YOU.</h1>
+<p class="sub">Christmas is a season of generosity. Fortunately, you’ve found an excellent place to practice.</p>
+<p class="intro">Welcome to the annual Christmas Giving Initiative. A seasonal opportunity to spread joy, support festive excellence, and participate in something truly special: making my Christmas even more wonderful.</p>
+<a class="btn" href="#give">PARTICIPATE IN THE GIVING</a>
+</header>
+
+<section id="give">
+<h2>Choose Your Level of Distinction</h2>
+<div class="rule"></div>
+<div class="panel">
+<div class="tiers" id="tiers"></div>
+<div class="custom tier" style="cursor:default">
+<label for="cust"><b style="font-size:1.4rem">Custom amount</b><span>Generosity Knows No Bounds</span></label>
+<input id="cust" type="text" inputmode="decimal" placeholder="$0.00" autocomplete="off">
+</div>
+<p class="chosen" id="chosen" aria-live="polite">Select a tier to begin.</p>
+<div class="pay" id="pay">
+<a id="venmo" target="_blank" rel="noopener" aria-disabled="true">Venmo</a>
+<a id="cash" target="_blank" rel="noopener" aria-disabled="true">Cash App</a>
+<a id="paypal" target="_blank" rel="noopener" aria-disabled="true">PayPal</a>
+</div>
+<p class="note">Payments are handled securely by Venmo, Cash App, or PayPal. This website never sees or stores your card or bank details. Your chosen amount is pre-filled where the platform allows; please confirm it on the payment screen.</p>
+<div id="thanks" role="status" tabindex="-1">
+<h3>With sincere and slightly theatrical gratitude.</h3>
+<p>Thank you for your generosity. Your contribution is already making a Christmas more magical, and you are officially a person of exquisite taste. Eternal appreciation has been scheduled.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>The Giving Opportunity</h2>
+<div class="rule"></div>
+<div class="lead">
+<p>Science has yet to prove it, but we have strong feelings: generosity is its own reward. The warm glow, the rush of festive purpose, the quiet knowledge that you are a person of refined character. All of it is available to you at a very reasonable price point.</p>
+<p>Others may offer you a fruitcake. We offer you the opportunity to participate. Consider it the finest seasonal experience you can enjoy without leaving your chair, and one that requires no wrapping.</p>
+</div>
+</section>
+
+<section>
+<h2>Distinguished Contributors</h2>
+<div class="rule"></div>
+<div class="panel">
+<p class="lead" style="text-align:center;margin:0 auto">The season’s most generous supporters, recognized in perpetuity or until the 26th, whichever is later.</p>
+<table>
+<thead><tr><th scope="col">Rank</th><th scope="col">Contributor</th><th scope="col">Distinction</th></tr></thead>
+<tbody>
+<tr><td>I</td><td class="vacant">Seat reserved for you</td><td>Santa’s Inner Circle</td></tr>
+<tr><td>II</td><td class="vacant">Seat reserved for you</td><td>Patron of Holiday Excellence</td></tr>
+<tr><td>III</td><td class="vacant">Seat reserved for you</td><td>Christmas Benefactor</td></tr>
+<tr><td>IV</td><td class="vacant">Your name could be here</td><td>Distinguished Contributor</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>The Christmas Giving Report</h2>
+<div class="rule"></div>
+<div class="panel">
+<p style="text-align:center;margin:0">Progress toward the annual holiday generosity goal.</p>
+<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pb"><div class="fill" id="fill" style="width:0"></div></div>
+<div class="fig"><span>Raised: <b id="raised"></b></span><span>Annual goal: <b id="goal"></b></span></div>
+<p class="note" id="rnote"></p>
+</div>
+</section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+<div class="rule"></div>
+<details><summary>Is this a charitable organization?</summary><p>No, this is a personal Christmas initiative.</p></details>
+<details><summary>Where do contributions go?</summary><p>Directly toward my Christmas enjoyment.</p></details>
+<details><summary>Will contributors receive recognition?</summary><p>Eternal appreciation and potentially an unreasonable amount of gratitude.</p></details>
+<details><summary>Is participation mandatory?</summary><p>Certainly not. But generosity is a beautiful quality.</p></details>
+<details><summary>Is my contribution tax-deductible?</summary><p>No. Contributions are voluntary personal gifts, not charitable donations, and are not tax-deductible.</p></details>
+</section>
+
+<section class="close">
+<h2>Make someone’s Christmas magical. That someone happens to be me.</h2>
+<a class="btn" href="#give">PARTICIPATE IN THE GIVING</a>
+</section>
+
+<p class="fine">The Christmas Giving Initiative is a lighthearted personal project and is not a charity, nonprofit, or registered fundraiser. All contributions are voluntary personal gifts, not tax-deductible charitable donations. Payments are processed entirely by Venmo, Cash App, or PayPal under their own terms. Participation is optional, and no one is expected to give.</p>
+<div class="ribbon"></div>
+
+<script>
+(function(){
+var TIERS=[[10,"Holiday Enthusiast"],[25,"Friend of Christmas"],[50,"Distinguished Contributor"],[100,"Christmas Benefactor"],[250,"Patron of Holiday Excellence"],[500,"Santa’s Inner Circle"]];
+var RAISED=0,GOAL=1000; /* update RAISED by hand as gifts arrive */
+var amt=null,box=document.getElementById("tiers"),cust=document.getElementById("cust");
+function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+TIERS.forEach(function(t){var b=document.createElement("button");b.className="tier";b.type="button";b.setAttribute("aria-pressed","false");b.dataset.a=t[0];b.innerHTML="<b>"+fmt(t[0])+"</b><span>"+t[1]+"</span>";b.onclick=function(){cust.value="";set(t[0],t[1])};box.appendChild(b)});
+function set(a,label){amt=a;[].forEach.call(box.children,function(b){b.setAttribute("aria-pressed",String(a!==null&&+b.dataset.a===a&&!cust.value))});
+var c=document.getElementById("chosen");c.textContent=a?("Your selection: "+fmt(a)+" — "+(label||"Generosity Knows No Bounds")):"Select a tier to begin.";
+var q=a?String(a):"";
+var note=encodeURIComponent("Christmas Giving Initiative");
+var L={venmo:"https://venmo.com/u/Vannessa-Rivera?txn=pay"+(a?"&amount="+q:"")+"&note="+note,
+cash:"https://cash.app/$vannrivee"+(a?"/"+q:""),
+paypal:"https://paypal.me/vannrive"+(a?"/"+q+"USD":"")};
+["venmo","cash","paypal"].forEach(function(k){var e=document.getElementById(k);if(a){e.href=L[k];e.removeAttribute("aria-disabled")}else{e.removeAttribute("href");e.setAttribute("aria-disabled","true")}})}
+cust.addEventListener("input",function(){var v=cust.value.replace(/[^0-9.]/g,"");var m=v.match(/^\d{0,6}(\.\d{0,2})?/);v=m?m[0]:"";cust.value=v?"$"+v:"";var n=parseFloat(v);set(n>=1?Math.round(n*100)/100:null,"Generosity Knows No Bounds")});
+["venmo","cash","paypal"].forEach(function(k){document.getElementById(k).addEventListener("click",function(){if(!amt)return;var t=document.getElementById("thanks");t.classList.add("show");setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"nearest"})},300)})});
+document.getElementById("raised").textContent=fmt(RAISED);document.getElementById("goal").textContent=fmt(GOAL);
+var p=Math.min(100,Math.round(RAISED/GOAL*100));document.getElementById("fill").style.width=p+"%";document.getElementById("pb").setAttribute("aria-valuenow",p);
+document.getElementById("rnote").textContent=RAISED?p+"% of the goal has been reached. The season is going splendidly.":"The season has only just begun, and the first gift is traditionally the most distinguished.";
+/* snow */
+var cv=document.getElementById("snow"),cx=cv.getContext("2d"),W,H,fl=[];
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
+for(var i=0;i<70;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,s:Math.random()*.6+.25,d:Math.random()*6});
+(function f(){cx.clearRect(0,0,W,H);cx.fillStyle="rgba(247,241,227,.75)";fl.forEach(function(s){s.y+=s.s;s.d+=.01;s.x+=Math.sin(s.d)*.4;if(s.y>H){s.y=-5;s.x=Math.random()*W}cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.3);cx.fill()});requestAnimationFrame(f)})()}
+})();
+</script>
+</body>
+</html>
